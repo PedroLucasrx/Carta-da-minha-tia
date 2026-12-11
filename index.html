@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma carta para você ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8eee8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #654b4b;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .intro {
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .intro h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            font-size: 0.9rem;
+            margin-bottom: 35px;
+            color: #967979;
+        }
+
+        .envelope {
+            width: 220px;
+            height: 145px;
+            background: #e8a9aa;
+            margin: auto;
+            position: relative;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px #9f6d6d33;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #d98f96;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+            z-index: 2;
+        }
+
+        .heart {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 35px;
+            z-index: 3;
+        }
+
+        .hint {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #a17b7b;
+        }
+
+        .letter {
+            display: none;
+            background: #fffdf9;
+            padding: 35px 28px;
+            border-radius: 4px;
+            box-shadow: 0 15px 50px #87646422;
+            text-align: left;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: appear 1s ease;
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #bd777d;
+        }
+
+        .letter p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 1.8rem !important;
+            text-align: right;
+            margin-top: 25px;
+            color: #bd777d;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #bd777d;
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .letter {
+                padding: 25px 20px;
+            }
+
+            .letter h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="intro" id="intro">
+            <h1>Uma surpresa para você...</h1>
+            <p>Preparei uma pequena coisa com muito carinho.</p>
+
+            <div class="envelope" onclick="openLetter()">
+                <div class="heart">♥</div>
+            </div>
+
+            <div class="hint">Clique no envelope para abrir</div>
+        </section>
+
+        <section class="letter" id="letter">
+            <h2>Feliz aniversário!</h2>
+
+            <p id="letterText"></p>
+
+            <p class="signature">
+                Com carinho,<br>
+                Pedro
+            </p>
+
+            <div class="footer">
+                Que seu dia seja tão especial quanto você!
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const message = `Querida tia Flávia,
+
+FELIZ ANIVERSÁRIO! 🎉🎂, que Jesus te abençoe e te de muitos anos de vida,
+
+que todos os seus sonhos venham ser realizados, a casa ja foi kkkkkkkkkkk,
+
+logo logo os robos da faxina estarão prontos fica tranquila 
+
+Vovó pediu pra te entregar uma carta então eu fiz do meu jeitinho espero que goste,
+
+te amoo tiaa curte seu diaaa Você merece!`;
+
+        function openLetter() {
+            const intro = document.getElementById("intro");
+            const letter = document.getElementById("letter");
+
+            intro.classList.add("hidden");
+
+            setTimeout(() => {
+                intro.style.display = "none";
+                letter.style.display = "block";
+                typeText();
+            }, 800);
+        }
+
+        function typeText() {
+            const element = document.getElementById("letterText");
+            let index = 0;
+
+            function write() {
+                if (index < message.length) {
+                    element.textContent += message.charAt(index);
+                    index++;
+
+                    letter.scrollTop = letter.scrollHeight;
+
+                    setTimeout(write, 35);
+                }
+            }
+
+            write();
+        }
+    </script>
+
+</body>
+</html>
